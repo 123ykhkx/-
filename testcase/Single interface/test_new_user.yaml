@@ -1,0 +1,30 @@
+- baseInfo:
+    api_name: 测试新用户接口
+    url: /api/user/test
+    method: POST
+    header:
+      Content-Type: application/json;charset=UTF-8
+  testCase:
+    - case_name: 正常测试新用户
+      json:
+        username: test_new_user
+        email: test@example.com
+        token: ${get_extract_data(token)}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '测试成功' }
+    - case_name: 缺少必填参数
+      json:
+        username: test_new_user
+        token: ${get_extract_data(token)}
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': '参数错误' }
+    - case_name: 无效的token
+      json:
+        username: test_new_user
+        email: test@example.com
+        token: invalid_token
+      validation:
+        - contains: { 'status_code': 200 }
+        - contains: { 'msg': 'token无效' }
